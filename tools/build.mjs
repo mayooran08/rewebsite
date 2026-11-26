@@ -725,8 +725,8 @@ const META = {
     desc: { en: 'How this website handles your personal information: forms, live chat, cookies and your rights.', fr: 'Comment ce site traite vos renseignements personnels : formulaires, clavardage, témoins et vos droits.' },
   },
   offer: {
-    title: { en: 'Free Home Evaluation in Laval | Gevitha Kunaratnam', fr: 'Évaluation gratuite de votre propriété à Laval | Gevitha Kunaratnam' },
-    desc: { en: 'Request a free home evaluation in Laval based on recent sales, from broker Gevitha Kunaratnam.', fr: 'Demandez une évaluation gratuite de votre propriété à Laval, basée sur les ventes récentes, avec la courtière Gevitha Kunaratnam.' },
+    title: { en: 'Free Home Evaluation | Gevitha Kunaratnam', fr: 'Évaluation gratuite de votre propriété | Gevitha Kunaratnam' },
+    desc: { en: 'Request a free home evaluation based on recent sales, from broker Gevitha Kunaratnam.', fr: 'Demandez une évaluation gratuite de votre propriété, basée sur les ventes récentes, avec la courtière Gevitha Kunaratnam.' },
   },
   report: {
     title: { en: 'Free Neighbourhood Market Report | Gevitha Kunaratnam', fr: 'Rapport gratuit sur le marché de votre quartier | Gevitha Kunaratnam' },
@@ -1058,7 +1058,7 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
 
   <div data-offer-step="1">
     <p class="offer-badge"><span aria-hidden="true">★</span> ${x('Rated 5 stars by clients', 'Évaluée 5 étoiles par ses clients')}</p>
-    <h1>${x('What is your Laval home really worth?', 'Combien vaut vraiment votre propriété à Laval ?')}</h1>
+    <h1>${x('What is your home really worth?', 'Combien vaut vraiment votre propriété ?')}</h1>
     <p class="offer-lead">${x('Get a free evaluation based on recent sales in your neighbourhood, plus advice to sell at the right price.', 'Obtenez une évaluation gratuite, basée sur les ventes récentes de votre quartier, et des conseils pour vendre au juste prix.')}</p>
     <form class="offer-form js-form" action="https://api.web3forms.com/submit" method="POST" data-offer
       data-sending="${x('Sending…', 'Envoi…')}"
@@ -1069,7 +1069,7 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
       <input type="hidden" name="from_name" value="gevithakunaratnam.ca">
       <input type="hidden" name="source" value="Free evaluation ad page">
       <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label><span>${x('Property address', 'Adresse de la propriété')}</span><input type="text" name="address" required autocomplete="street-address" placeholder="${x('123 Main Street, Laval', '123, rue Principale, Laval')}"></label>
+      <label><span>${x('Property address', 'Adresse de la propriété')}</span><input type="text" name="address" required autocomplete="street-address" placeholder="${x('123 Main Street', '123, rue Principale')}"></label>
       <label><span>${x('Full name', 'Nom complet')}</span><input type="text" name="name" required autocomplete="name" placeholder="${x('Your name', 'Votre nom')}"></label>
       <label><span>${x('Email', 'Courriel')}</span><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="${x('you@example.com', 'vous@exemple.com')}"></label>
       <label><span>${x('Phone', 'Téléphone')}</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(514) 555-5555"></label>
