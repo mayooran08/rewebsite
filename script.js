@@ -42,6 +42,7 @@
             status.className = 'status ok';
             status.textContent = form.getAttribute('data-ok');
             form.reset();
+            if (form.hasAttribute('data-offer') && window.offerDone) window.offerDone();
             if (form.hasAttribute('data-steps')) {
               form.classList.add('done');
               status.setAttribute('tabindex', '-1');
@@ -212,6 +213,84 @@
     if (addrField && !addrField.value) addrField.value = addr.slice(0, 300);
     if (saved) sessionStorage.removeItem('evalAddress');
   } catch (e) {}
+})();
+
+/* Free-evaluation ad page: two steps (form, then thanks) and a gently scrolling row of client reviews. */
+(function () {
+  var page = document.querySelector('[data-offer-page]');
+  if (!page) return;
+  var lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+  var label = page.querySelector('[data-offer-label]');
+  var pct = page.querySelector('[data-offer-pct]');
+  var fill = page.querySelector('[data-offer-fill]');
+  var tpl = page.getAttribute('data-step-text') || 'Step {n} of 2';
+
+  window.offerDone = function () {
+    page.querySelector('[data-offer-step="1"]').hidden = true;
+    page.querySelector('[data-offer-step="2"]').hidden = false;
+    label.textContent = tpl.replace('{n}', '2');
+    pct.textContent = '100%';
+    fill.style.width = '100%';
+    var h = page.querySelector('.offer-done');
+    window.scrollTo(0, 0);
+    if (h) h.focus({ preventScroll: true });
+  };
+
+  var box = page.querySelector('[data-offer-reviews]');
+  var track = page.querySelector('[data-offer-track]');
+  fetch('/data/testimonials.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function (items) {
+      var shown = (Array.isArray(items) ? items : []).filter(function (t) {
+        return t && t.published !== false && (t['quote_' + lang] || t.quote_en || t.quote_fr);
+      });
+      if (!shown.length) return;
+      shown.forEach(function (t) {
+        var card = document.createElement('figure');
+        card.className = 'offer-review';
+        var text = t['quote_' + lang] || t.quote_en || t.quote_fr;
+        if (text.length > 190) text = text.slice(0, 190).replace(/\s+\S*$/, '') + '…';
+        var q = document.createElement('blockquote');
+        q.textContent = text;
+        card.appendChild(q);
+        var who = document.createElement('figcaption');
+        var av = document.createElement('span');
+        av.className = 'offer-avatar';
+        av.setAttribute('aria-hidden', 'true');
+        av.textContent = String(t.name || '?').trim().charAt(0).toUpperCase();
+        var nm = document.createElement('strong');
+        nm.textContent = String(t.name || '').trim();
+        var st = document.createElement('span');
+        st.className = 'stars';
+        var n = Math.round(Number(t.rating)) || 5;
+        st.setAttribute('role', 'img');
+        st.setAttribute('aria-label', n + ' / 5');
+        st.textContent = '★★★★★'.slice(0, n);
+        who.appendChild(av);
+        who.appendChild(nm);
+        who.appendChild(st);
+        card.appendChild(who);
+        track.appendChild(card);
+      });
+      box.hidden = false;
+
+      // slow auto-scroll, paused while the visitor touches, hovers or focuses the row
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || shown.length < 2) return;
+      var paused = false;
+      ['pointerdown', 'mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
+        track.addEventListener(ev, function () { paused = true; }, { passive: true });
+      });
+      track.addEventListener('mouseleave', function () { paused = false; });
+      setInterval(function () {
+        if (paused || document.hidden) return;
+        var card = track.firstElementChild;
+        var step = card.getBoundingClientRect().width + 14;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else track.scrollBy({ left: step, behavior: 'smooth' });
+      }, 4500);
+    })
+    .catch(function () { /* the page still works without the reviews */ });
 })();
 
 /* Cookie notice: live chat (Tawk.to) and ad measurement (Google Ads). Shown on a visitor's first visit

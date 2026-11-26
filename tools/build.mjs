@@ -12,6 +12,8 @@ const INCLUDE_DRAFTS = process.argv.includes('--drafts');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://gevithakunaratnam.ca';
 const KEY = 'bf96f6c2-df22-4371-a191-958c660c935b';
+// Link of the seller's guide (shown as a button on the ad page once it is set)
+const GUIDE_URL = '';
 import { createHash } from 'node:crypto';
 const ASSET_V = (f) => createHash('md5').update(readFileSync(new URL('../' + f, import.meta.url))).digest('hex').slice(0, 8);
 const LANGS = ['en', 'fr'];
@@ -26,6 +28,7 @@ const PAGES = {
   contact:    { slug: { en: 'contact', fr: 'contact' } },
   testimonials: { slug: { en: 'testimonials', fr: 'temoignages' } },
   report:     { slug: { en: 'market-report', fr: 'rapport-marche' } },
+  offer:      { slug: { en: 'free-evaluation', fr: 'evaluation-gratuite' } },
   privacy:    { slug: { en: 'privacy', fr: 'confidentialite' } },
   blog:       { slug: { en: 'blog', fr: 'blogue' } },
 };
@@ -149,7 +152,7 @@ function head(l, id, title, desc, opts = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<link rel="canonical" href="${SITE}${self}">
+${opts.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${SITE}${self}">
 ${Object.entries(alts).map(([k, p]) => `<link rel="alternate" hreflang="${k}" href="${SITE}${p}">`).join('\n')}
 ${alts.en && alts.fr ? `<link rel="alternate" hreflang="x-default" href="${SITE}/">` : ''}
 <meta name="theme-color" content="#1d3557">
@@ -237,6 +240,22 @@ function chatLauncher(l) {
     </div>
   </div>
 </div>`;
+}
+
+function offerChrome(l, body) {
+  const E = l === 'en';
+  const other = E ? 'fr' : 'en';
+  const top = `<header class="offer-top"><span class="brand">Gevitha <span>Kunaratnam</span></span><a class="lang" href="${url(other, 'offer')}" hreflang="${other}" lang="${other}" data-lang="${other}" aria-label="${other === 'fr' ? 'Version française' : 'English version'}">${other.toUpperCase()}</a></header>\n`;
+  const foot = `<footer class="offer-foot">
+  <p>Gevitha Kunaratnam · ${E ? 'Residential and commercial real estate broker' : 'Courtière immobilière résidentielle et commerciale'} · RE/MAX 2000 INC.</p>
+  <p><a href="${url(l, 'privacy')}">${LABEL.privacy[l]}</a> · <button type="button" class="link-btn" data-cc-reopen>${E ? 'Cookie preferences' : 'Préférences de témoins'}</button></p>
+</footer>
+${chatLauncher(l)}
+<script src="/script.js?v=${ASSET_V('script.js')}"></script>
+</body>
+</html>
+`;
+  return top + '<main id="main">\n' + body + '\n</main>\n' + foot;
 }
 
 function footer(l) {
@@ -705,6 +724,10 @@ const META = {
     title: { en: 'Privacy and Cookies | Gevitha Kunaratnam', fr: 'Confidentialité et témoins | Gevitha Kunaratnam' },
     desc: { en: 'How this website handles your personal information: forms, live chat, cookies and your rights.', fr: 'Comment ce site traite vos renseignements personnels : formulaires, clavardage, témoins et vos droits.' },
   },
+  offer: {
+    title: { en: 'Free Home Evaluation in Laval | Gevitha Kunaratnam', fr: 'Évaluation gratuite de votre propriété à Laval | Gevitha Kunaratnam' },
+    desc: { en: 'Request a free home evaluation in Laval based on recent sales, from broker Gevitha Kunaratnam.', fr: 'Demandez une évaluation gratuite de votre propriété à Laval, basée sur les ventes récentes, avec la courtière Gevitha Kunaratnam.' },
+  },
   report: {
     title: { en: 'Free Neighbourhood Market Report | Gevitha Kunaratnam', fr: 'Rapport gratuit sur le marché de votre quartier | Gevitha Kunaratnam' },
     desc: { en: 'Get a free email report on the real estate market in your neighbourhood: recent sales and local trends, from broker Gevitha Kunaratnam, RE/MAX 2000.', fr: 'Recevez gratuitement par courriel un rapport sur le marché immobilier de votre quartier : propriétés vendues et tendances locales, par Gevitha Kunaratnam, RE/MAX 2000.' },
@@ -1021,6 +1044,63 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
 </section>`;
   },
 
+  offer(l) {
+    const E = l === 'en';
+    const x = (en, fr) => (E ? en : fr);
+    const guide = GUIDE_URL
+      ? `<a class="btn offer-guide" href="${GUIDE_URL}" target="_blank" rel="noopener noreferrer">${x('Download the seller’s guide', 'Télécharger le guide du vendeur')}</a>`
+      : '';
+    return `<div class="offer" data-offer-page data-step-text="${x('Step {n} of 2', 'Étape {n} sur 2')}">
+  <div class="offer-progress" aria-live="polite">
+    <div class="offer-progress-row"><span data-offer-label>${x('Step 1 of 2', 'Étape 1 sur 2')}</span><span data-offer-pct>50%</span></div>
+    <div class="offer-bar"><span data-offer-fill style="width:50%"></span></div>
+  </div>
+
+  <div data-offer-step="1">
+    <p class="offer-badge"><span aria-hidden="true">★</span> ${x('Rated 5 stars by clients', 'Évaluée 5 étoiles par ses clients')}</p>
+    <h1>${x('What is your Laval home really worth?', 'Combien vaut vraiment votre propriété à Laval ?')}</h1>
+    <p class="offer-lead">${x('Get a free evaluation based on recent sales in your neighbourhood, plus advice to sell at the right price.', 'Obtenez une évaluation gratuite, basée sur les ventes récentes de votre quartier, et des conseils pour vendre au juste prix.')}</p>
+    <form class="offer-form js-form" action="https://api.web3forms.com/submit" method="POST" data-offer
+      data-sending="${x('Sending…', 'Envoi…')}"
+      data-ok="${x('Request received.', 'Demande reçue.')}"
+      data-err="${x('Something went wrong. Please call 514 570-2152.', 'Une erreur est survenue. Veuillez appeler le 514 570-2152.')}">
+      <input type="hidden" name="access_key" value="${KEY}">
+      <input type="hidden" name="subject" value="Free evaluation request (ad page) from gevithakunaratnam.ca (${l.toUpperCase()})">
+      <input type="hidden" name="from_name" value="gevithakunaratnam.ca">
+      <input type="hidden" name="source" value="Free evaluation ad page">
+      <input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span>${x('Property address', 'Adresse de la propriété')}</span><input type="text" name="address" required autocomplete="street-address" placeholder="${x('123 Main Street, Laval', '123, rue Principale, Laval')}"></label>
+      <label><span>${x('Full name', 'Nom complet')}</span><input type="text" name="name" required autocomplete="name" placeholder="${x('Your name', 'Votre nom')}"></label>
+      <label><span>${x('Email', 'Courriel')}</span><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="${x('you@example.com', 'vous@exemple.com')}"></label>
+      <label><span>${x('Phone', 'Téléphone')}</span><input type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(514) 555-5555"></label>
+      <button type="submit" class="btn">${x('Get my free evaluation', 'Recevoir mon évaluation gratuite')}</button>
+      <p class="offer-note">${x('Free and without obligation. By sending this form you agree to be contacted by Gevitha about your evaluation.', 'Gratuit et sans engagement. En envoyant ce formulaire, vous acceptez d’être contacté(e) par Gevitha au sujet de votre évaluation.')} <a href="${url(l, 'privacy')}">${x('Privacy notice', 'Avis de confidentialité')}</a></p>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+
+  <div data-offer-step="2" hidden>
+    <h2 class="offer-done" tabindex="-1">${x('Your request has been received.', 'Votre demande a bien été reçue.')}</h2>
+    <p class="offer-lead">${x('Gevitha will contact you shortly to complete your evaluation request.', 'Gevitha vous contactera sous peu afin de compléter votre demande d’évaluation.')}</p>
+    <p class="offer-lead">${x('Watch for calls and text messages so you do not miss her follow-up.', 'Surveillez vos appels et vos messages texte afin de ne pas manquer son suivi.')}</p>
+    ${guide}
+  </div>
+
+  <div class="offer-agent">
+    <img src="/assets/photos/blacksuit-520.jpg" alt="Gevitha Kunaratnam" width="64" height="64" loading="lazy">
+    <div>
+      <strong>Gevitha Kunaratnam</strong>
+      <span>${x('Residential and commercial real estate broker', 'Courtière immobilière résidentielle et commerciale')}</span>
+      <a href="tel:+15145702152">514 570-2152</a>
+    </div>
+  </div>
+
+  <section class="offer-reviews" data-offer-reviews hidden aria-label="${x('Client reviews', 'Avis de clients')}">
+    <div class="offer-track" data-offer-track tabindex="0"></div>
+  </section>
+</div>`;
+  },
+
   report(l) {
     const E = l === 'en';
     return `${pageHero(l, E ? 'What is happening in the real estate market in your area?' : 'Que se passe-t-il sur le marché immobilier dans votre secteur ?', E ? 'Get a free email report on your neighbourhood: properties sold and local trends.' : 'Recevez gratuitement par courriel un rapport sur le marché immobilier de votre quartier : propriétés vendues et tendances locales.', LABEL.report[l])}
@@ -1104,7 +1184,9 @@ for (const l of LANGS) rmSync(join(ROOT, l), { recursive: true, force: true });
 for (const l of LANGS) {
   for (const id of Object.keys(PAGES)) {
     const m = META[id];
-    const html = head(l, id, m.title[l], m.desc[l]) + header(l, id) + '<main id="main">\n' + BODY[id](l) + '\n</main>\n' + footer(l);
+    const html = id === 'offer'
+      ? head(l, id, m.title[l], m.desc[l], { noindex: true }) + offerChrome(l, BODY[id](l))
+      : head(l, id, m.title[l], m.desc[l]) + header(l, id) + '<main id="main">\n' + BODY[id](l) + '\n</main>\n' + footer(l);
     write(`${l}${url(l, id).slice(l.length + 1)}index.html`, html);
   }
 }
@@ -1196,7 +1278,7 @@ write('404.html', `<!doctype html>
 `);
 
 const urls = [];
-for (const id of Object.keys(PAGES)) {
+for (const id of Object.keys(PAGES).filter((k) => k !== 'offer')) {
   urls.push(`  <url>
     <loc>${SITE}${url('en', id)}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}${url('en', id)}"/>
