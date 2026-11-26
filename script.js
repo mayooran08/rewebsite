@@ -274,21 +274,40 @@
       });
       box.hidden = false;
 
-      // slow auto-scroll, paused while the visitor touches, hovers or focuses the row
+      // continuous, smooth scroll in a loop (cards are repeated once so the end joins the start);
+      // it pauses while the visitor touches or hovers the row, and resumes after a moment
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || shown.length < 2) return;
-      var paused = false;
-      ['pointerdown', 'mouseenter', 'focusin', 'touchstart'].forEach(function (ev) {
-        track.addEventListener(ev, function () { paused = true; }, { passive: true });
+      var kids = Array.prototype.slice.call(track.children);
+      kids.forEach(function (k) {
+        var c = k.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        track.appendChild(c);
       });
-      track.addEventListener('mouseleave', function () { paused = false; });
-      setInterval(function () {
-        if (paused || document.hidden) return;
-        var card = track.firstElementChild;
-        var step = card.getBoundingClientRect().width + 14;
-        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
-        else track.scrollBy({ left: step, behavior: 'smooth' });
-      }, 4500);
+      track.style.scrollSnapType = 'none';
+      var SPEED = 38; // pixels per second
+      var pos = track.scrollLeft;
+      var last = 0;
+      var holdUntil = 0;
+      function hold(ms) { holdUntil = Date.now() + ms; }
+      ['pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(function (ev) {
+        track.addEventListener(ev, function () { hold(4000); }, { passive: true });
+      });
+      track.addEventListener('mouseenter', function () { hold(1e9); });
+      track.addEventListener('mouseleave', function () { hold(1500); });
+      track.addEventListener('scroll', function () { if (Date.now() < holdUntil) pos = track.scrollLeft; }, { passive: true });
+      function tick(t) {
+        var dt = last ? Math.min(t - last, 64) : 16;
+        last = t;
+        if (Date.now() >= holdUntil && !document.hidden) {
+          var half = track.scrollWidth / 2;
+          pos += SPEED * dt / 1000;
+          if (pos >= half) pos -= half;
+          track.scrollLeft = pos;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
     })
     .catch(function () { /* the page still works without the reviews */ });
 })();
