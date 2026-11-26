@@ -373,7 +373,10 @@
     var go = function () { if (choice.chat) startChat(); else launch.hidden = false; if (choice.ads) startAds(); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   } else {
-    setTimeout(function () { box.hidden = false; }, 700);
+    // the free-evaluation ad page does not open the notice by itself (nothing loads without a choice);
+    // visitors can still open it from the footer
+    if (!document.querySelector('[data-offer-page]')) setTimeout(function () { box.hidden = false; }, 700);
+    else launch.hidden = true;
   }
 
   function panel(name) {
