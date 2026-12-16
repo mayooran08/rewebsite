@@ -57,8 +57,10 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Title
@@ -95,8 +97,10 @@ content:
     filename: "{primary}.md"
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Titre
