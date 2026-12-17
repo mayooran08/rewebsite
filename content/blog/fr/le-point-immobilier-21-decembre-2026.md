@@ -4,6 +4,7 @@ date: 2026-12-21
 summary: "Le Point Immobilier du 21 décembre 2026 : le marché de novembre (APCIQ) et du T3 2026 (Centris), le palmarès Centris des rénovations avant de vendre, 5 astuces et des questions-réponses."
 image: /assets/blog/point-immobilier-dec-21-cover.jpg
 image_alt: "Montréal en automne"
+pair: point-immobilier-dec-21
 published: true
 ---
 *Le Point Immobilier, par Gevitha Kunaratnam, courtière immobilière résidentielle et commerciale, RE/MAX 2000.*
