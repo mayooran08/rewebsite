@@ -73,11 +73,15 @@ main:focus{outline:none}
 .textlink:hover,.card-link:hover,.textlink-light:hover{color:var(--olive-text)}
 
 /* ---------- hero: photo first, then her sentence ---------- */
-.hero-v2{padding:104px 0 60px;background:linear-gradient(180deg,var(--daylight) 0%,var(--wash) 100%)}
-.hero-inner{display:grid;grid-template-columns:.95fr 1.05fr;gap:4.5rem;align-items:center}
-.hero-photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(22,36,29,.18)}
+/* full-bleed hero: the photo fills the right side and dissolves into the page */
+.hero-v2{position:relative;display:flex;align-items:center;min-height:clamp(620px,92vh,860px);padding:0;overflow:hidden;background:linear-gradient(180deg,var(--daylight) 0%,var(--wash) 100%)}
+.hero-v2 .hero-inner{position:relative;z-index:2;padding:130px 0 90px}
+.hero-v2 .hero-text{max-width:min(600px,50%)}
+.hero-v2 .statement{font-size:clamp(2rem,3.5vw,3.2rem)}
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:62%;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
 .hero-photo picture{position:absolute;inset:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 22%;animation:heroZoom 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroZoom{from{transform:scale(1.07);opacity:.0}to{transform:none;opacity:1}}
 .statement{font-size:clamp(2rem,4.4vw,3.7rem);line-height:1.08;letter-spacing:-.018em;margin:0 0 1.3rem}
 .statement .line{display:block}
 .signature{display:flex;flex-direction:column;margin:0 0 .4rem}
@@ -91,7 +95,7 @@ main:focus{outline:none}
 .statement .line:nth-child(2){animation-delay:.14s}
 .statement .line:nth-child(3){animation-delay:.28s}
 .hero-v2 .signature,.hero-v2 .lang-line,.hero-v2 .cta{animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) both}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.statement .line,.hero-v2 .signature,.hero-v2 .lang-line,.hero-v2 .cta{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.statement .line,.hero-v2 .signature,.hero-v2 .lang-line,.hero-v2 .cta,.hero-photo img{animation:none}}
 
 /* ---------- sections ---------- */
 .section{padding:84px 0}
@@ -308,11 +312,12 @@ address strong{color:var(--ink)}
 }
 @media (max-width:1000px){#testimonials-page .testimonial-grid{column-count:2}}
 @media (max-width:860px){
-  .hero-v2{padding:84px 0 36px}
-  .hero-inner,.about,.about-page,.contact,.programs-inner,.eval-inner,.foot-cols{grid-template-columns:1fr}
-  .hero-inner{gap:1.4rem}
-  .hero-photo{aspect-ratio:16/10;border-radius:22px}
-  .hero-photo img{object-position:50% 28%}
+  .hero-v2{display:block;min-height:0;padding:72px 0 0}
+  .hero-v2 .hero-inner{padding:0 0 36px;margin-top:-56px}
+  .hero-v2 .hero-text{max-width:none}
+  .hero-photo{position:relative;width:100%;height:min(62vh,460px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  .hero-photo img{object-position:60% 18%}
+  .about,.about-page,.contact,.programs-inner,.eval-inner,.foot-cols{grid-template-columns:1fr}
   .hero-v2 .cta .btn{display:none}   /* the bottom bar already offers Call and WhatsApp */
   .hero-v2 .cta .textlink-light{width:100%;justify-content:center;border:2px solid var(--navy);border-radius:12px;padding:.8rem 1.2rem;text-decoration:none}
   .section,.eval-band{padding:60px 0}

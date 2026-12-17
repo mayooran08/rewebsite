@@ -773,8 +773,8 @@ const BODY = {
         <div><p>${p}</p><a class="textlink" href="${url(l, id)}">${link}</a></div>
       </li>`;
     return `<section class="hero hero-v2">
+  <div class="hero-photo">${pic('green-sofa', l, { eager: true, sizes: '(max-width: 860px) 100vw, 60vw' })}</div>
   <div class="wrap hero-inner">
-    <div class="hero-photo">${pic('green-sofa', l, { eager: true, sizes: '(max-width: 860px) 100vw, 520px' })}</div>
     <div class="hero-text">
       <h1 class="statement">${lines.map((x) => `<span class="line">${x}</span>`).join(' ')}</h1>
       <p class="signature"><strong>Gevitha Kunaratnam</strong><span>${E ? 'Residential and commercial real estate broker, RE/MAX 2000' : 'Courtière immobilière résidentielle et commerciale, RE/MAX 2000'}</span></p>
