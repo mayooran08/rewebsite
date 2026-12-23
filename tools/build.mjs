@@ -1000,7 +1000,7 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
     const E = l === 'en';
     const body = E ? `
       <h2>Who is responsible</h2>
-      <p>This website belongs to Gevitha Kunaratnam, residential and commercial real estate broker, RE/MAX 2000 INC., 830 boul. Curé-Labelle, Laval (Chomedey), Québec H7V 2V3. Gevitha Kunaratnam is the person responsible for the protection of personal information. You can reach her at 514 570-2152.</p>
+      <p>This website belongs to Gevitha Kunaratnam, residential and commercial real estate broker, RE/MAX 2000 INC., 830 boul. Curé-Labelle, Laval (Chomedey), Québec H7V 2V3. Gevitha Kunaratnam is the person responsible for the protection of personal information. You can reach her at 514 570-2152 or <a href="mailto:info@gevithakunaratnam.ca">info@gevithakunaratnam.ca</a>.</p>
       <h2>What I collect, and why</h2>
       <ul>
         <li><strong>Forms</strong> (contact, home evaluation, market report): your name, email, phone number, property address or neighbourhood, and your message. I use them to answer you, prepare your evaluation or send you the report you asked for.</li>
@@ -1015,11 +1015,15 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
       <p>I do not sell your information. To run the site I use service providers that may process it outside Québec or Canada, including in the United States: Web3Forms (delivers form messages to my email), Tawk.to (live chat), Google (Google Ads, advertising measurement) and GitHub (hosts the website and keeps ordinary server logs). Within the brokerage, RE/MAX 2000 INC. may need access to handle a file.</p>
       <h2>How long I keep it</h2>
       <p>I keep your information as long as needed for the reason you gave it, or as required by brokerage rules, then I delete or anonymize it.</p>
+      <h2>How I protect your information</h2>
+      <p>I limit access to your information to what is needed: Gevitha Kunaratnam and, when a file requires it, RE/MAX 2000 INC. The site is served over a secure connection (HTTPS). Form messages are delivered by the form provider to my email only. The live chat and advertising measurement load only with your consent. If an incident involving your information presents a risk of serious harm, I will notify you and the Commission d’accès à l’information du Québec, as the law requires.</p>
       <h2>Your rights</h2>
-      <p>You can ask to see the information I hold about you, have it corrected or deleted, or withdraw your consent. Call 514 570-2152 or use the <a href="${url(l, 'contact')}">contact page</a>. If you are not satisfied, you can complain to the Commission d’accès à l’information du Québec.</p>
-      <p class="small">Last updated: November 3, 2026.</p>` : `
+      <p>You can ask to see the information I hold about you, have it corrected or deleted, withdraw your consent, or receive your computerized information in a structured, commonly used format (portability), for yourself or to be sent to another organization.</p>
+      <h2>Requests and complaints</h2>
+      <p>Send your request or complaint to the person responsible, by phone at 514 570-2152, by email at <a href="mailto:info@gevithakunaratnam.ca">info@gevithakunaratnam.ca</a> or through the <a href="${url(l, 'contact')}">contact page</a>. I will answer in writing within 30 days. If you are not satisfied, you can complain to the Commission d’accès à l’information du Québec.</p>
+      <p class="small">Last updated: December 23, 2026.</p>` : `
       <h2>Qui est responsable</h2>
-      <p>Ce site appartient à Gevitha Kunaratnam, courtière immobilière résidentielle et commerciale, RE/MAX 2000 INC., 830, boul. Curé-Labelle, Laval (Chomedey), Québec H7V 2V3. Gevitha Kunaratnam est la personne responsable de la protection des renseignements personnels. Vous pouvez la joindre au 514 570-2152.</p>
+      <p>Ce site appartient à Gevitha Kunaratnam, courtière immobilière résidentielle et commerciale, RE/MAX 2000 INC., 830, boul. Curé-Labelle, Laval (Chomedey), Québec H7V 2V3. Gevitha Kunaratnam est la personne responsable de la protection des renseignements personnels. Vous pouvez la joindre au 514 570-2152 ou à <a href="mailto:info@gevithakunaratnam.ca">info@gevithakunaratnam.ca</a>.</p>
       <h2>Ce que je recueille, et pourquoi</h2>
       <ul>
         <li><strong>Formulaires</strong> (contact, évaluation de propriété, rapport du marché) : votre nom, courriel, numéro de téléphone, adresse de la propriété ou quartier, et votre message. Je les utilise pour vous répondre, préparer votre évaluation ou vous envoyer le rapport demandé.</li>
@@ -1034,9 +1038,13 @@ ${ctaBand(l, E ? 'Talk about your commercial project' : 'Parlons de votre projet
       <p>Je ne vends pas vos renseignements. Pour faire fonctionner le site, j’utilise des fournisseurs qui peuvent les traiter à l’extérieur du Québec ou du Canada, notamment aux États-Unis : Web3Forms (transmet les messages des formulaires à mon courriel), Tawk.to (clavardage), Google (Google Ads, mesure publicitaire) et GitHub (héberge le site et conserve les journaux habituels du serveur). Au sein du courtier, RE/MAX 2000 INC. peut avoir accès à un dossier au besoin.</p>
       <h2>Durée de conservation</h2>
       <p>Je conserve vos renseignements aussi longtemps que nécessaire pour la raison pour laquelle vous les avez fournis, ou selon les règles du courtage, puis je les détruis ou les anonymise.</p>
+      <h2>Comment je protège vos renseignements</h2>
+      <p>Je limite l’accès à vos renseignements à ce qui est nécessaire : Gevitha Kunaratnam et, lorsqu’un dossier l’exige, RE/MAX 2000 INC. Le site est servi par une connexion sécurisée (HTTPS). Les messages des formulaires sont transmis par le fournisseur de formulaires à mon courriel seulement. Le clavardage et la mesure publicitaire ne se chargent qu’avec votre consentement. Si un incident touchant vos renseignements présente un risque de préjudice sérieux, je vous en aviserai, ainsi que la Commission d’accès à l’information du Québec, comme la loi l’exige.</p>
       <h2>Vos droits</h2>
-      <p>Vous pouvez demander à consulter les renseignements que je détiens sur vous, les faire corriger ou supprimer, ou retirer votre consentement. Appelez le 514 570-2152 ou utilisez la <a href="${url(l, 'contact')}">page de contact</a>. Si vous n’êtes pas satisfait, vous pouvez porter plainte à la Commission d’accès à l’information du Québec.</p>
-      <p class="small">Dernière mise à jour : 3 novembre 2026.</p>`;
+      <p>Vous pouvez demander à consulter les renseignements que je détiens sur vous, les faire corriger ou supprimer, retirer votre consentement, ou recevoir vos renseignements informatisés dans un format technologique structuré et couramment utilisé (portabilité), pour vous ou pour qu’ils soient transmis à une autre organisation.</p>
+      <h2>Demandes et plaintes</h2>
+      <p>Envoyez votre demande ou votre plainte à la personne responsable, par téléphone au 514 570-2152, par courriel à <a href="mailto:info@gevithakunaratnam.ca">info@gevithakunaratnam.ca</a> ou par la <a href="${url(l, 'contact')}">page de contact</a>. Je répondrai par écrit dans un délai de 30 jours. Si vous n’êtes pas satisfait, vous pouvez porter plainte à la Commission d’accès à l’information du Québec.</p>
+      <p class="small">Dernière mise à jour : 23 décembre 2026.</p>`;
     return `${pageHero(l, LABEL.privacy[l], E ? 'How this website handles your personal information.' : 'Comment ce site traite vos renseignements personnels.', LABEL.privacy[l])}
 <section class="section">
   <div class="wrap"><div class="prose">${body}
