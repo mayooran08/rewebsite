@@ -133,7 +133,7 @@ Pas nécessairement. Des améliorations ciblées suffisent souvent pour maximise
 
 **Parlons de votre projet immobilier.** [Demandez votre évaluation gratuite](/fr/evaluation/) ou [écrivez-moi](/fr/contact/).
 
-Gevitha Kunaratnam · 514-570-2152 · info@gevithakunaratnam.ca · www.gevithakunaratnam.ca
+Gevitha Kunaratnam · 514-570-2152 · info@gevithakunaratnam.ca · [gevithakunaratnam.ca](https://gevithakunaratnam.ca)
 
 **La question du prochain numéro :** quelles rénovations valent vraiment la peine avant de vendre ?
 

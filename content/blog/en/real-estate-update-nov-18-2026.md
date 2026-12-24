@@ -133,7 +133,7 @@ Not necessarily. Targeted improvements are often enough to maximize the appeal a
 
 **Let's talk about your real estate project.** [Request your free home evaluation](/en/valuation/) or [write to me](/en/contact/).
 
-Gevitha Kunaratnam · 514-570-2152 · info@gevithakunaratnam.ca · www.gevithakunaratnam.ca
+Gevitha Kunaratnam · 514-570-2152 · info@gevithakunaratnam.ca · [gevithakunaratnam.ca](https://gevithakunaratnam.ca)
 
 **Next issue's question:** which renovations are really worth it before selling?
 

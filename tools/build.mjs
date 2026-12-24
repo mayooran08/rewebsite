@@ -714,7 +714,7 @@ const META = {
   },
   valuation: {
     title: { en: 'Home Evaluation &amp; Selling Strategy in Laval | Gevitha Kunaratnam', fr: 'Évaluation de propriété et stratégie de vente | Gevitha Kunaratnam' },
-    desc: { en: 'Get a personalized home evaluation and selling strategy: comparable sales, market analysis and a plan tailored to your timeline, from broker Gevitha Kunaratnam.', fr: 'Obtenez une évaluation personnalisée et une stratégie de vente : ventes comparables, analyse du marché et plan adapté à votre échéancier, avec la courtière Gevitha Kunaratnam.' },
+    desc: { en: 'Get a personalized home evaluation and selling strategy: comparable sales, market analysis and a plan tailored to your timeline, from broker Gevitha Kunaratnam.', fr: 'Obtenez une évaluation personnalisée et une stratégie de vente : ventes comparables, analyse du marché et plan adapté à votre échéancier.' },
   },
   contact: {
     title: { en: 'Contact Gevitha Kunaratnam | Real Estate Broker, Laval', fr: 'Contacter Gevitha Kunaratnam | Courtière immobilière, Laval' },
@@ -1235,7 +1235,7 @@ write('index.html', `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gevitha Kunaratnam | Real Estate Broker in Laval · Courtière immobilière à Laval</title>
+<title>Gevitha Kunaratnam | Courtière à Laval · Real Estate Broker</title>
 <meta name="description" content="Gevitha Kunaratnam, real estate broker at RE/MAX 2000 in Laval. Courtière immobilière à Laval. English · Français.">
 <link rel="canonical" href="${SITE}/">
 <link rel="alternate" hreflang="en" href="${SITE}/en/">
